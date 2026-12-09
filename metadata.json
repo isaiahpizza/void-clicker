@@ -1,0 +1,6 @@
+{
+  "name": "Void Clicker",
+  "description": "An evolving black-void clicker game where every 100 clicks rolls a random rarity-weighted upgrade, Unique drops unlock colors, and random game upgrades unlock classic arcade games like Snake.",
+  "requestFramePermissions": [],
+  "majorCapabilities": []
+}
