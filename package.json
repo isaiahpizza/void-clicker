@@ -1,8 +1,13 @@
 {
-  "name": "react-example",
+  "name": "void-clicker",
   "private": true,
-  "version": "0.0.0",
+  "version": "1.0.0",
   "type": "module",
+  "homepage": "https://isaiahpizza.github.io/void-clicker/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/isaiahpizza/void-clicker.git"
+  },
   "scripts": {
     "dev": "vite --port=3000 --host=0.0.0.0",
     "build": "vite build",
