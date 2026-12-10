@@ -693,15 +693,6 @@ export const UPGRADE_CATALOG: UpgradeDefinition[] = [
     effects: { uiFlag: 'nav_links' },
   },
   {
-    id: 'ui_reset_button',
-    name: 'Reset Button',
-    description: 'Reset control in header',
-    rarity: 'uncommon',
-    category: 'ui',
-    repeatable: false,
-    effects: { uiFlag: 'reset_button' },
-  },
-  {
     id: 'ui_roll_history',
     name: 'Roll Log',
     description: 'Past roll history tab',

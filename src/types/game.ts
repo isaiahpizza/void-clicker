@@ -40,7 +40,6 @@ export interface UpgradeEffects {
     | 'roll_history'
     | 'drop_odds'
     | 'nav_links'
-    | 'reset_button'
     | 'black_background'
     | 'margin_repair'
     | 'readable_fonts'

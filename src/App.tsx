@@ -248,7 +248,6 @@ export default function App() {
       uiRollHistory: uiFlags.has('roll_history'),
       uiDropOdds: uiFlags.has('drop_odds'),
       uiNavLinks: uiFlags.has('nav_links'),
-      uiResetButton: uiFlags.has('reset_button'),
       isDarkVoid: uiFlags.has('black_background'),
       uiAligned: uiFlags.has('margin_repair'),
       uiReadableFonts: uiFlags.has('readable_fonts'),
@@ -855,7 +854,7 @@ export default function App() {
 
   const headerBorderClass = derived.hasTealHeaders
     ? 'border-b-2 border-teal-500/65'
-    : derived.uiNavLinks || derived.uiResetButton
+    : derived.uiNavLinks
     ? derived.hasVioletBackdrop
       ? 'border-b border-violet-500/35'
       : isDarkVoid
@@ -1110,82 +1109,75 @@ export default function App() {
             </nav>
           )}
 
-          {(derived.uiResetButton ||
-            derived.hasAnyAudio ||
-            (save.ascensions ?? 0) > 0 ||
-            save.beaten) && (
-            <div className="flex items-center gap-2 shrink-0">
-              {save.beaten && (
-                <span
-                  className={`border px-2.5 py-1.5 text-xs font-semibold whitespace-nowrap shrink-0 ${btnRadiusClass} ${monoClass} ${
-                    isDarkVoid
-                      ? 'border-emerald-500/60 text-emerald-300'
-                      : 'border-emerald-600 text-emerald-700'
-                  }`}
-                >
-                  Cleared
-                </span>
-              )}
-              {(save.ascensions ?? 0) > 0 && (
-                <span
-                  className={`border px-2.5 py-1.5 text-xs font-semibold whitespace-nowrap shrink-0 ${btnRadiusClass} ${monoClass} ${
-                    isDarkVoid
-                      ? 'border-zinc-700 text-amber-300'
-                      : 'border-zinc-400 text-amber-700'
-                  }`}
-                >
-                  Asc {save.ascensions}
-                </span>
-              )}
+          <div className="flex items-center gap-2 shrink-0">
+            {save.beaten && (
+              <span
+                className={`border px-2.5 py-1.5 text-xs font-semibold whitespace-nowrap shrink-0 ${btnRadiusClass} ${monoClass} ${
+                  isDarkVoid
+                    ? 'border-emerald-500/60 text-emerald-300'
+                    : 'border-emerald-600 text-emerald-700'
+                }`}
+              >
+                Cleared
+              </span>
+            )}
+            {(save.ascensions ?? 0) > 0 && (
+              <span
+                className={`border px-2.5 py-1.5 text-xs font-semibold whitespace-nowrap shrink-0 ${btnRadiusClass} ${monoClass} ${
+                  isDarkVoid
+                    ? 'border-zinc-700 text-amber-300'
+                    : 'border-zinc-400 text-amber-700'
+                }`}
+              >
+                Asc {save.ascensions}
+              </span>
+            )}
 
-              {derived.hasAnyAudio && (
-                <button
-                  type="button"
-                  onClick={() =>
-                    setSave((prev) => ({
-                      ...prev,
-                      soundMuted: !prev.soundMuted,
-                    }))
-                  }
-                  aria-label={save.soundMuted ? 'Unmute sound' : 'Mute sound'}
-                  className={`flex items-center gap-1.5 border px-2.5 py-1.5 text-xs font-medium whitespace-nowrap shrink-0 ${btnRadiusClass} ${
-                    derived.hasTealHeaders
-                      ? isDarkVoid
-                        ? 'border-teal-500/55 text-teal-200 hover:border-teal-400 hover:text-white'
-                        : 'border-teal-600/70 text-teal-800 hover:border-teal-700'
-                      : isDarkVoid
-                      ? 'border-zinc-800 text-zinc-200 hover:border-zinc-500 hover:text-white'
-                      : 'border-zinc-300 text-zinc-800 hover:border-black hover:text-black'
-                  }`}
-                >
-                  {save.soundMuted ? (
-                    <VolumeX className="h-3.5 w-3.5" />
-                  ) : (
-                    <Volume2 className="h-3.5 w-3.5" />
-                  )}
-                  <span>{save.soundMuted ? 'Muted' : 'Sound'}</span>
-                </button>
-              )}
+            {derived.hasAnyAudio && (
+              <button
+                type="button"
+                onClick={() =>
+                  setSave((prev) => ({
+                    ...prev,
+                    soundMuted: !prev.soundMuted,
+                  }))
+                }
+                aria-label={save.soundMuted ? 'Unmute sound' : 'Mute sound'}
+                className={`flex items-center gap-1.5 border px-2.5 py-1.5 text-xs font-medium whitespace-nowrap shrink-0 ${btnRadiusClass} ${
+                  derived.hasTealHeaders
+                    ? isDarkVoid
+                      ? 'border-teal-500/55 text-teal-200 hover:border-teal-400 hover:text-white'
+                      : 'border-teal-600/70 text-teal-800 hover:border-teal-700'
+                    : isDarkVoid
+                    ? 'border-zinc-800 text-zinc-200 hover:border-zinc-500 hover:text-white'
+                    : 'border-zinc-300 text-zinc-800 hover:border-black hover:text-black'
+                }`}
+              >
+                {save.soundMuted ? (
+                  <VolumeX className="h-3.5 w-3.5" />
+                ) : (
+                  <Volume2 className="h-3.5 w-3.5" />
+                )}
+                <span>{save.soundMuted ? 'Muted' : 'Sound'}</span>
+              </button>
+            )}
 
-              {derived.uiResetButton && (
-                <button
-                  type="button"
-                  onClick={() => setShowResetModal(true)}
-                  className={`border px-3 py-1.5 text-xs font-medium transition-colors whitespace-nowrap shrink-0 ${btnRadiusClass} ${
-                    derived.hasTealHeaders
-                      ? isDarkVoid
-                        ? 'border-teal-500/55 text-teal-200 hover:border-teal-400 hover:text-white'
-                        : 'border-teal-600/70 text-teal-800 hover:border-teal-700'
-                      : isDarkVoid
-                      ? 'border-zinc-800 text-zinc-200 hover:border-zinc-500 hover:text-white'
-                      : 'border-zinc-300 text-zinc-800 hover:border-black hover:text-black'
-                  }`}
-                >
-                  Reset
-                </button>
-              )}
-            </div>
-          )}
+            <button
+              type="button"
+              onClick={() => setShowResetModal(true)}
+              className={`border px-3 py-1.5 text-xs font-medium transition-colors whitespace-nowrap shrink-0 ${btnRadiusClass} ${
+                derived.hasTealHeaders
+                  ? isDarkVoid
+                    ? 'border-teal-500/55 text-teal-200 hover:border-teal-400 hover:text-white'
+                    : 'border-teal-600/70 text-teal-800 hover:border-teal-700'
+                  : isDarkVoid
+                  ? 'border-zinc-800 text-zinc-200 hover:border-zinc-500 hover:text-white'
+                  : 'border-zinc-300 text-zinc-800 hover:border-black hover:text-black'
+              }`}
+            >
+              Restart Progress
+            </button>
+          </div>
         </div>
       </header>
 
@@ -1629,10 +1621,10 @@ export default function App() {
             }`}
           >
             <h2 className={`text-sm font-bold ${headingFontClass}`}>
-              Reset progress?
+              Restart progress?
             </h2>
             <p className={`mt-1.5 text-xs ${mutedTextClass}`}>
-              Clears clicks, upgrades, and scores.
+              Clears clicks, upgrades, ascensions, and scores.
             </p>
             <div className="mt-4 flex items-center justify-end gap-2">
               <button
@@ -1655,7 +1647,7 @@ export default function App() {
                     : 'bg-black text-white hover:bg-zinc-800'
                 }`}
               >
-                Confirm
+                Restart
               </button>
             </div>
           </div>
