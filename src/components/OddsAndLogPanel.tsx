@@ -101,6 +101,9 @@ export default function OddsAndLogPanel({
     : 'border-zinc-300 bg-white text-black';
 
   const borderMuted = isDarkVoid ? 'border-zinc-800' : 'border-zinc-200';
+  const headerDivider = hasTealHeaders
+    ? 'border-b-2 border-teal-500/50'
+    : `border-b ${borderMuted}`;
   const textPrimary = hasTealHeaders
     ? isDarkVoid
       ? 'text-teal-300'
@@ -122,7 +125,7 @@ export default function OddsAndLogPanel({
       id="upgrades"
       className={`border ${panelClass} ${radiusClass} ${paddingClass} flex flex-col gap-3`}
     >
-      <div className={`flex flex-wrap items-center justify-between gap-2 border-b ${borderMuted} pb-2.5`}>
+      <div className={`flex flex-wrap items-center justify-between gap-2 ${headerDivider} pb-2.5`}>
         <div className={`flex items-center gap-1 p-0.5 border ${borderMuted} ${subSurface} ${tabRadius}`}>
           {showInventoryTab && (
             <button

@@ -10,6 +10,8 @@ import TetrisGame from './games/TetrisGame';
 interface ArcadeDockProps {
   unlockedGames: MiniGameId[];
   hasArcadeColor: boolean;
+  hasTealHeaders?: boolean;
+  hasLimeTrim?: boolean;
   isDarkVoid: boolean;
   soundEnabled: boolean;
   highScores: Record<MiniGameId, number>;
@@ -25,6 +27,8 @@ const ALL_GAME_IDS: MiniGameId[] = ['snake', 'pong', 'breakout', 'tetris'];
 export default function ArcadeDock({
   unlockedGames,
   hasArcadeColor,
+  hasTealHeaders = false,
+  hasLimeTrim = false,
   isDarkVoid,
   soundEnabled,
   highScores,
@@ -67,7 +71,11 @@ export default function ArcadeDock({
   const btnRadius = uiSmooth ? 'rounded' : 'rounded-none';
   const panelPadding = uiAligned ? 'p-4' : 'p-2.5';
 
-  const containerStyle = uiStructured
+  const containerStyle = hasLimeTrim
+    ? isDarkVoid
+      ? 'border-lime-400/70 bg-zinc-950 text-white'
+      : 'border-lime-500/75 bg-zinc-50 text-black'
+    : uiStructured
     ? hasArcadeColor
       ? isDarkVoid
         ? 'border-sky-500/40 bg-zinc-950 text-white'
@@ -79,7 +87,13 @@ export default function ArcadeDock({
     ? 'border-zinc-800 bg-black text-white'
     : 'border-zinc-300 bg-white text-black';
 
-  const borderMuted = isDarkVoid ? 'border-zinc-800' : 'border-zinc-200';
+  const borderMuted = hasLimeTrim
+    ? 'border-lime-400/45'
+    : hasTealHeaders
+    ? 'border-teal-500/45'
+    : isDarkVoid
+    ? 'border-zinc-800'
+    : 'border-zinc-200';
   const textMuted = isDarkVoid ? 'text-zinc-400' : 'text-zinc-600';
 
   return (
@@ -87,11 +101,23 @@ export default function ArcadeDock({
       className={`border ${containerStyle} ${radiusClass} ${panelPadding} flex flex-col gap-3`}
     >
       <div className={`flex flex-wrap items-center justify-between gap-2 border-b ${borderMuted} pb-2.5`}>
-        <div className="flex items-center gap-2">
+        <div
+          className={`flex items-center gap-2 ${
+            hasTealHeaders
+              ? isDarkVoid
+                ? 'text-teal-300'
+                : 'text-teal-700'
+              : ''
+          }`}
+        >
           <Gamepad2
             className={`h-3.5 w-3.5 ${
               hasArcadeColor
                 ? 'text-sky-500'
+                : hasTealHeaders
+                ? isDarkVoid
+                  ? 'text-teal-400'
+                  : 'text-teal-700'
                 : isDarkVoid
                 ? 'text-zinc-400'
                 : 'text-zinc-700'

@@ -853,16 +853,15 @@ export default function App() {
     return Object.keys(style).length > 0 ? style : undefined;
   })();
 
-  const headerBorderClass =
-    derived.uiNavLinks || derived.uiResetButton
-      ? derived.hasTealHeaders
-        ? 'border-b border-teal-500/40'
-        : derived.hasVioletBackdrop
-        ? 'border-b border-violet-500/35'
-        : isDarkVoid
-        ? 'border-b border-zinc-800'
-        : 'border-b border-zinc-300'
-      : '';
+  const headerBorderClass = derived.hasTealHeaders
+    ? 'border-b-2 border-teal-500/65'
+    : derived.uiNavLinks || derived.uiResetButton
+    ? derived.hasVioletBackdrop
+      ? 'border-b border-violet-500/35'
+      : isDarkVoid
+      ? 'border-b border-zinc-800'
+      : 'border-b border-zinc-300'
+    : '';
 
   const shadowClass = derived.uiCardShadow
     ? isDarkVoid
@@ -1150,7 +1149,11 @@ export default function App() {
                   }
                   aria-label={save.soundMuted ? 'Unmute sound' : 'Mute sound'}
                   className={`flex items-center gap-1.5 border px-2.5 py-1.5 text-xs font-medium whitespace-nowrap shrink-0 ${btnRadiusClass} ${
-                    isDarkVoid
+                    derived.hasTealHeaders
+                      ? isDarkVoid
+                        ? 'border-teal-500/55 text-teal-200 hover:border-teal-400 hover:text-white'
+                        : 'border-teal-600/70 text-teal-800 hover:border-teal-700'
+                      : isDarkVoid
                       ? 'border-zinc-800 text-zinc-200 hover:border-zinc-500 hover:text-white'
                       : 'border-zinc-300 text-zinc-800 hover:border-black hover:text-black'
                   }`}
@@ -1169,7 +1172,11 @@ export default function App() {
                   type="button"
                   onClick={() => setShowResetModal(true)}
                   className={`border px-3 py-1.5 text-xs font-medium transition-colors whitespace-nowrap shrink-0 ${btnRadiusClass} ${
-                    isDarkVoid
+                    derived.hasTealHeaders
+                      ? isDarkVoid
+                        ? 'border-teal-500/55 text-teal-200 hover:border-teal-400 hover:text-white'
+                        : 'border-teal-600/70 text-teal-800 hover:border-teal-700'
+                      : isDarkVoid
                       ? 'border-zinc-800 text-zinc-200 hover:border-zinc-500 hover:text-white'
                       : 'border-zinc-300 text-zinc-800 hover:border-black hover:text-black'
                   }`}
@@ -1510,6 +1517,7 @@ export default function App() {
                   uiSmooth={derived.uiSmooth}
                   headingFontClass={headingFontClass}
                   monoClass={monoClass}
+                  hasTealHeaders={derived.hasTealHeaders}
                 />
               </div>
             )}
@@ -1544,12 +1552,16 @@ export default function App() {
               className={`${
                 derived.uiStructured ? 'lg:col-span-5' : 'w-full'
               } ${
-                derived.hasLimeArcadeBorders ? `ring-2 ring-lime-400/70 ${radiusClass}` : ''
+                derived.hasLimeArcadeBorders
+                  ? `ring-[3px] ring-lime-400/80 ${radiusClass}`
+                  : ''
               } ${shadowClass} ${radiusClass}`}
             >
               <ArcadeDock
                 unlockedGames={derived.unlockedGames}
                 hasArcadeColor={derived.hasArcadeColor}
+                hasTealHeaders={derived.hasTealHeaders}
+                hasLimeTrim={derived.hasLimeArcadeBorders}
                 isDarkVoid={isDarkVoid}
                 soundEnabled={gameSoundEnabled}
                 highScores={save.highScores}

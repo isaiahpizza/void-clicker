@@ -127,7 +127,7 @@ export const MINI_GAME_INFO: Record<
   },
 };
 
-export const BASE_CLICKS_PER_UPGRADE = 5;
+export const BASE_CLICKS_PER_UPGRADE = 100;
 export const CLICKS_STEP_PER_UPGRADE = 5;
 export const VICTORY_UPGRADE_CLICKS = 5_000_000;
 
@@ -142,13 +142,8 @@ export function getClicksForNextUpgrade(
   }
   const safeAsc = Math.max(0, ascensions);
   const safeOwned = Math.max(0, ownedCount);
-  if (safeAsc === 0) {
-    return Math.max(
-      BASE_CLICKS_PER_UPGRADE,
-      safeOwned * CLICKS_STEP_PER_UPGRADE
-    );
-  }
-  return 100 * safeAsc + safeOwned * CLICKS_STEP_PER_UPGRADE * (1 + safeAsc);
+  const mult = 1 + safeAsc;
+  return (BASE_CLICKS_PER_UPGRADE + safeOwned * CLICKS_STEP_PER_UPGRADE) * mult;
 }
 
 export const ASCEND_UPGRADE: UpgradeDefinition = {

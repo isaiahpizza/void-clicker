@@ -32,6 +32,7 @@ interface ThemeStudioPanelProps {
   uiSmooth: boolean;
   headingFontClass: string;
   monoClass: string;
+  hasTealHeaders?: boolean;
 }
 
 const BG_COLOR_PRESETS: Array<{ label: string; hex: string }> = [
@@ -122,6 +123,7 @@ export default function ThemeStudioPanel({
   uiSmooth,
   headingFontClass,
   monoClass,
+  hasTealHeaders = false,
 }: ThemeStudioPanelProps) {
   const [isOpen, setIsOpen] = useState(true);
   const [uploadError, setUploadError] = useState<string | null>(null);
@@ -134,7 +136,16 @@ export default function ThemeStudioPanel({
   const surfaceClass = isDarkSurface
     ? 'border-zinc-800 bg-zinc-950 text-white'
     : 'border-zinc-300 bg-white text-black';
-  const borderMuted = isDarkSurface ? 'border-zinc-800' : 'border-zinc-200';
+  const borderMuted = hasTealHeaders
+    ? 'border-teal-500/45'
+    : isDarkSurface
+    ? 'border-zinc-800'
+    : 'border-zinc-200';
+  const headerAccent = hasTealHeaders
+    ? isDarkSurface
+      ? 'text-teal-300'
+      : 'text-teal-700'
+    : '';
   const textMuted = isDarkSurface ? 'text-zinc-400' : 'text-zinc-600';
   const chipIdle = isDarkSurface
     ? 'border-zinc-800 bg-zinc-900 text-zinc-200 hover:border-zinc-600'
@@ -173,7 +184,7 @@ export default function ThemeStudioPanel({
       className={`border ${surfaceClass} ${radiusClass} ${paddingClass} flex flex-col gap-3`}
     >
       <div className="flex items-center justify-between gap-2">
-        <div className="flex items-center gap-2">
+        <div className={`flex items-center gap-2 ${headerAccent}`}>
           <Palette className="h-3.5 w-3.5 shrink-0" />
           <h2 className={`text-sm font-semibold ${headingFontClass}`}>
             Theme
