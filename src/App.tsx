@@ -2,7 +2,7 @@ import { CSSProperties, useCallback, useEffect, useMemo, useRef, useState } from
 import { Volume2, VolumeX } from 'lucide-react';
 import ArcadeDock from './components/ArcadeDock';
 import OddsAndLogPanel, { PanelTab } from './components/OddsAndLogPanel';
-import ThemeStudioPanel from './components/ThemeStudioPanel';
+import ThemeStudioPanel, { resolveWallpaperSrc } from './components/ThemeStudioPanel';
 import UpgradeRevealBanner from './components/UpgradeRevealBanner';
 import {
   ASCEND_UPGRADE,
@@ -110,7 +110,9 @@ function loadSave(): PersistedSave {
         accentColor:
           typeof rawTheme?.accentColor === 'string' ? rawTheme.accentColor : null,
         bgImage:
-          typeof rawTheme?.bgImage === 'string' ? rawTheme.bgImage : null,
+          typeof rawTheme?.bgImage === 'string'
+            ? resolveWallpaperSrc(rawTheme.bgImage)
+            : null,
         bgDim:
           typeof rawTheme?.bgDim === 'number'
             ? Math.min(0.85, Math.max(0.15, rawTheme.bgDim))

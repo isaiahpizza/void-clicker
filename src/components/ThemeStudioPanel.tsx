@@ -8,6 +8,20 @@ import {
   Upload,
 } from 'lucide-react';
 import { CustomThemeSettings } from '../types/game';
+import catCozyTabbyImg from '../assets/images/cat_cozy_tabby_1796773813217.jpg';
+import catNeonCyberImg from '../assets/images/cat_neon_cyber_1796773813756.jpg';
+import catVoidLoafImg from '../assets/images/cat_void_loaf_1796773812710.jpg';
+
+const LEGACY_WALLPAPER_MAP: Record<string, string> = {
+  '/src/assets/images/cat_void_loaf_1796773812710.jpg': catVoidLoafImg,
+  '/src/assets/images/cat_cozy_tabby_1796773813217.jpg': catCozyTabbyImg,
+  '/src/assets/images/cat_neon_cyber_1796773813756.jpg': catNeonCyberImg,
+};
+
+export function resolveWallpaperSrc(src: string | null): string | null {
+  if (!src) return null;
+  return LEGACY_WALLPAPER_MAP[src] ?? src;
+}
 
 interface ThemeStudioPanelProps {
   theme: CustomThemeSettings;
@@ -43,17 +57,17 @@ const CAT_WALLPAPERS: Array<{ id: string; label: string; src: string }> = [
   {
     id: 'void_cat',
     label: 'Void Cat',
-    src: '/src/assets/images/cat_void_loaf_1796773812710.jpg',
+    src: catVoidLoafImg,
   },
   {
     id: 'cozy_tabby',
     label: 'Tabby',
-    src: '/src/assets/images/cat_cozy_tabby_1796773813217.jpg',
+    src: catCozyTabbyImg,
   },
   {
     id: 'synth_cat',
     label: 'Synth Cat',
-    src: '/src/assets/images/cat_neon_cyber_1796773813756.jpg',
+    src: catNeonCyberImg,
   },
 ];
 
